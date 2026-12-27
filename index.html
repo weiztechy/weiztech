@@ -1,545 +1,107 @@
 <!doctype html>
 <html lang="de-AT">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
- <script>try{var t=localStorage.getItem('weiztech-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(localStorage.getItem('weiztech-text')==='large')document.documentElement.dataset.text='large';}catch(e){}</script>
- <meta name="theme-color" content="#ffffff">
- <script src="config.js?v=13.0"></script>
- <script>try{var p=(window.WEIZTECH_CONFIG||{}).promo;if(!p||!(Date.now()<Date.parse(p.ends)))document.documentElement.classList.add('promo-ended');}catch(e){}</script>
- <meta name="description" content="Persönliche Computerhilfe in Weiz und Umgebung – für Zuhause, Unternehmen und Vereine: PC, Laptop, WLAN, Drucker, Büro-IT. Klare Preise, Anfahrt in Weiz inklusive.">
- <title>WeizTech – Computerhilfe, die zu Ihnen kommt</title>
- <meta name="view-transition" content="same-origin">
- <link rel="canonical" href="https://weiztech.store/">
- <meta property="og:type" content="website"><meta property="og:locale" content="de_AT"><meta property="og:title" content="WeizTech – Computerhilfe, die zu Ihnen kommt"><meta property="og:description" content="PC, WLAN oder Drucker? Persönliche IT-Hilfe direkt bei Ihnen in Weiz und Umgebung."><meta property="og:url" content="https://weiztech.store/"><meta property="og:image" content="https://weiztech.store/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WeizTech – Computerhilfe, die zu Ihnen kommt. PC, Laptop, WLAN und Drucker in Weiz und Umgebung."><meta property="og:site_name" content="WeizTech">
- <meta name="twitter:card" content="summary_large_image">
- <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="assets/favicon-symbol.png" type="image/png">
- <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="styles.css?v=7.0">
- <script src="motion.js?v=7.0" defer></script><script src="script.js?v=7.0" defer></script><script type="module" src="scene.js?v=7.0"></script>
- <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "WeizTech", "url": "https://weiztech.store", "image": "https://weiztech.store/assets/og-image.png", "logo": "https://weiztech.store/assets/favicon-symbol.png", "telephone": "+436507092527", "email": "weiztech@proton.me", "areaServed": {"@type": "City", "name": "Weiz"}, "priceRange": "€", "description": "Persönliche Computerhilfe und IT-Service vor Ort in Weiz und Umgebung."}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WeizTech – Computerhilfe, die zu Ihnen kommt</title>
+<meta name="description" content="Persönliche Computerhilfe in Weiz und Umgebung: PC, Laptop, WLAN und Drucker. Wir kommen zu Ihnen nach Hause, in den Betrieb oder in den Verein.">
+<link rel="canonical" href="https://weiztech.store/">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_AT"><meta property="og:title" content="WeizTech – Computerhilfe, die zu Ihnen kommt"><meta property="og:description" content="Persönliche Computerhilfe in Weiz und Umgebung: PC, Laptop, WLAN und Drucker. Wir kommen zu Ihnen nach Hause, in den Betrieb oder in den Verein."><meta property="og:url" content="https://weiztech.store/"><meta property="og:image" content="https://weiztech.store/assets/bilder/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#cf124c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="assets/favicon-symbol.png" type="image/png">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem('weiztech-text')==='large')document.documentElement.dataset.text='large'}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"WeizTech","url":"https://weiztech.store","image":"https://weiztech.store/assets/bilder/vorschau.jpg","logo":"https://weiztech.store/assets/favicon-symbol.png","telephone":"+436507092527","email":"weiztech@proton.me","areaServed":{"@type":"City","name":"Weiz"},"priceRange":"€","description":"Persönliche Computerhilfe vor Ort in Weiz und Umgebung für Zuhause, Betriebe und Vereine."}</script>
+<script>document.documentElement.classList.add('film-on','in-film');document.documentElement.dataset.tone='berry';setTimeout(function(){if(!window.WEIZTECH_FILM)document.documentElement.classList.remove('film-on','in-film')},9000)</script>
+<link rel="modulepreload" href="js/world/world.js"><link rel="modulepreload" href="assets/vendor/three.module.min.js"><link rel="modulepreload" href="assets/vendor/three.core.min.js">
 </head>
 <body>
- <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-   <symbol id="logo-mark" viewBox="0 0 312 196"><path class="mark-ink" d="M5 10h49l84 156-36 24z"/><path class="mark-ink" d="M87 10h49l82 156-35 24z"/><path class="mark-accent" d="M207 68 254 5h52l-64 122z"/></symbol>
-   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
-   <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></symbol>
-   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
-   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3h3.1l1.6 4.4-2.1 1.5a12 12 0 0 0 7.3 7.3l1.5-2.1 4.4 1.6v3.1A2.2 2.2 0 0 1 18.8 21 16 16 0 0 1 3 5.2 2.2 2.2 0 0 1 5.2 3Z"/></symbol>
-   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.4 19L4 20Z"/><path d="M9.2 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.5-.2.7-.1l1.6.8c.3.1.4.4.3.7l-.2.6c-.2.5-.8.9-1.4.9-3 0-6.6-3.4-6.5-6.4 0-.4.1-.9.2-1.3Z"/></symbol>
-   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.2L20.5 7"/></symbol>
-   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
-   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
-   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
-   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
-   <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5h14M3.5 16.5v-4l2-5a2 2 0 0 1 1.9-1.3h9.2a2 2 0 0 1 1.9 1.3l2 5v4"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
-   <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
-   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.8 16a5.5 5.5 0 0 1 6.4 0"/><path d="M12 19.5h.01"/></symbol>
-   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
-   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
-   <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
-   <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7Zm14 0-2.5 6a3 3 0 0 0 5 0L19 7Z"/></symbol>
-   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
-   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
-   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
-   <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v11h-5M8 7h3M8 11h3M8 15h3M9 21v-3h1"/></symbol>
-   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.3A6 6 0 0 1 21 20"/></symbol>
-   <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
-   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
-   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
-   <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></symbol>
-   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
-   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
-   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5v14l11-7-11-7Z"/></symbol>
-  </defs>
- </svg>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5.2 3h3.1l1.6 4.4-2.1 1.5a12 12 0 0 0 7.3 7.3l1.5-2.1 4.4 1.6v3.1A2.2 2.2 0 0 1 18.8 21 16 16 0 0 1 3 5.2 2.2 2.2 0 0 1 5.2 3Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.4 19L4 20Z"/><path d="M9.2 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.5-.2.7-.1l1.6.8c.3.1.4.4.3.7l-.2.6c-.2.5-.8.9-1.4.9-3 0-6.6-3.4-6.5-6.4 0-.4.1-.9.2-1.3Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.2L20.5 7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="#start" aria-label="WeizTech, zur Startseite"><svg viewBox="0 0 312 196" aria-hidden="true"><path d="M5 10h49l84 156-36 24z"/><path d="M87 10h49l82 156-35 24z"/><path d="M207 68 254 5h52l-64 122z"/></svg><span aria-hidden="true">WeizTech</span></a>
+<nav class="menu" id="menu" aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#ueber-uns">Über uns</a><a href="#faq">Fragen</a><a href="unternehmen.html">Für Betriebe</a></nav>
+<button class="sizer" type="button" aria-pressed="false" aria-label="Größere Schrift" title="Größere Schrift">A+</button>
+<a class="btn" href="#kontakt">Termin anfragen</a>
+<button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><i></i><i></i></button>
+</div></header>
+<main id="inhalt" tabindex="-1">
+<div class="film" id="film"><div class="stage">
+<canvas aria-hidden="true"></canvas>
+<section class="scene-text opening on on-dark" id="start" data-still="start">
+<h1>Wir lösen den Knoten.</h1>
+<p class="lead">Computer, WLAN oder Drucker will nicht? Wir kommen in Weiz und Umgebung zu Ihnen und bringen es in Ordnung.</p>
+<div class="row"><a class="btn" href="#kontakt">Termin anfragen</a><a class="btn line" href="tel:+436507092527" data-phone="0"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone-text="0">0650 709 25 27</span></a></div>
+<span class="scroll-hint" aria-hidden="true"><svg class="i"><use href="#down"/></svg>Scrollen und zusehen</span>
+</section>
+<section class="scene-text solved" aria-label="Unser Versprechen"><p>Geht wieder.</p>
+<ul><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Anfahrt in Weiz inklusive</li><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Preis vorab besprochen</li><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Geräte bleiben bei Ihnen</li></ul></section>
+<section class="scene-text services" id="leistungen"><h2>Wobei wir helfen</h2><ul>
+<li style="--n:0"><button type="button" aria-expanded="true" aria-controls="leistung-0">PC und Laptop</button><div class="body" id="leistung-0"><div><span class="title" aria-hidden="true">PC und Laptop</span><p>Zu langsam, Fehlermeldung oder startet gar nicht: Wir finden die Ursache, räumen auf und sagen ehrlich, ob sich eine Reparatur lohnt.</p><a class="more" href="#kontakt" data-topic="PC oder Laptop">Dabei helfen lassen</a></div></div></li>
+<li style="--n:1"><button type="button" aria-expanded="false" aria-controls="leistung-1">WLAN und Internet</button><div class="body" id="leistung-1"><div><span class="title" aria-hidden="true">WLAN und Internet</span><p>Schwaches Signal oder ständige Abbrüche: Wir prüfen Router und Empfang und verbinden alle Ihre Geräte.</p><a class="more" href="#kontakt" data-topic="WLAN oder Internet">Dabei helfen lassen</a></div></div></li>
+<li style="--n:2"><button type="button" aria-expanded="false" aria-controls="leistung-2">Drucker und Zubehör</button><div class="body" id="leistung-2"><div><span class="title" aria-hidden="true">Drucker und Zubehör</span><p>Der Drucker ist „offline“, der Scanner streikt: Wir schließen alles richtig an, auf Wunsch auch zum Drucken vom Handy.</p><a class="more" href="#kontakt" data-topic="Drucker oder Zubehör">Dabei helfen lassen</a></div></div></li>
+<li style="--n:3"><button type="button" aria-expanded="false" aria-controls="leistung-3">Neue Geräte</button><div class="body" id="leistung-3"><div><span class="title" aria-hidden="true">Neue Geräte</span><p>Wir richten Computer, Tablet oder Handy mit Ihnen ein: Konto, E-Mail, Programme. Und zeigen in Ruhe, wie alles geht.</p><a class="more" href="#kontakt" data-topic="Einrichtung">Dabei helfen lassen</a></div></div></li>
+<li style="--n:4"><button type="button" aria-expanded="false" aria-controls="leistung-4">Daten übertragen</button><div class="body" id="leistung-4"><div><span class="title" aria-hidden="true">Daten übertragen</span><p>Fotos, Dokumente und Kontakte ziehen sicher auf das neue Gerät um. Am Ende prüfen wir gemeinsam, ob alles da ist.</p><a class="more" href="#kontakt" data-topic="Datenübertragung">Dabei helfen lassen</a></div></div></li>
+<li style="--n:5"><button type="button" aria-expanded="false" aria-controls="leistung-5">Kaufberatung</button><div class="body" id="leistung-5"><div><span class="title" aria-hidden="true">Kaufberatung</span><p>Wir klären, was Sie wirklich brauchen, und empfehlen passende Geräte. Unabhängig und ohne Verkaufsdruck.</p><a class="more" href="#kontakt" data-topic="Kaufberatung">Dabei helfen lassen</a></div></div></li>
+</ul></section>
+<section class="scene-text steps on-dark" id="ablauf"><h2 class="sr">So läuft es ab</h2><ol><li><h3>Sie rufen an.</h3><p class="lead">Oder schreiben uns. Ein paar Sätze reichen, Fachwörter braucht es nicht.</p></li><li><h3>Wir machen einen Termin.</h3><p class="lead">Und besprechen gleich, was es voraussichtlich kosten wird.</p></li><li><h3>Wir kommen vorbei.</h3><p class="lead">Wir lösen das Problem bei Ihnen und erklären dabei, was wir tun.</p></li></ol></section>
+</div></div>
 
- <a class="skip-link" href="#main">Zum Inhalt springen</a>
+<section class="band prices" id="preise"><div class="wrap"><h2 class="sr">Preise</h2><p class="promo" data-promo hidden></p>
+<dl class="figures"><div><dd data-first>45 €</dd><dt>für die ersten 30 Minuten</dt></div><div><dd data-extra>20 €</dd><dt>für jede weitere angefangene halbe Stunde</dt></div><p class="lead">Die Anfahrt in Weiz ist inklusive. Außerhalb vereinbaren wir sie vorab. Es kommt keine Umsatzsteuer dazu, und Sie bezahlen erst nach der Arbeit.</p></dl>
+<div class="calc" data-calc="home"><div><h3 id="calc-title">Was ist los?</h3>
+<div class="pick" role="group" aria-labelledby="calc-title"></div></div>
+<div class="result on-dark"><div aria-live="polite"><p class="advice">Rufen Sie uns an oder schreiben Sie uns. Wir sagen Ihnen vorab, womit Sie rechnen können.</p><a class="urgent" href="tel:+436507092527" data-phone="0" hidden><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>Dringend? Rufen Sie uns gleich an.</span></a>
+<p class="sum"><strong>45 €</strong><span>für die ersten 30 Minuten</span></p></div>
+<div class="times" role="group" aria-label="Arbeitszeit"></div>
+<a class="btn" href="#kontakt" data-use>Damit anfragen</a>
+<p class="small" data-note>Unverbindliche Schätzung. Verrechnet wird die tatsächliche Arbeitszeit in angefangenen 30 Minuten.</p></div></div>
+</div></section>
 
- <div class="announcement" data-promo>
-  <div class="container announcement-inner">
-   <p><span class="pill pill-brand">Herbst-Aktion bis 30. November</span> <span>Die ersten 30 Minuten um <strong>35 € statt 45 €</strong><span class="hide-sm">, Anfahrt in Weiz inklusive</span><span class="show-sm"> – bis 30.11.</span></span></p>
-   <a href="#preise">Zur Aktion <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
- </div>
+<section class="band about" id="ueber-uns"><div class="wrap"><h2><span>Thomas</span><span>&amp; Julian</span></h2>
+<p class="lead">Zwei technikbegeisterte Freunde aus Weiz. Wir finden: Technik soll den Alltag leichter machen, nicht schwerer.</p>
+<img id="team" alt="" hidden>
+<ul class="values"><li><b>Verständlich</b>Wir erklären ohne Fachwörter, so oft Sie möchten.</li><li><b>Ehrlich</b>Wenn wir nicht helfen können, sagen wir es.</li><li><b>In der Nähe</b>In Weiz ist die Anfahrt immer inklusive.</li></ul></div></section>
 
- <header class="site-header" id="top">
-  <div class="container header-inner">
-   <a class="brand" href="#top" aria-label="WeizTech – zur Startseite">
-    <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-    <span class="brand-word" aria-hidden="true">Weiz<span>Tech</span></span>
-   </a>
-   <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
-    <a href="#leistungen">Leistungen</a>
-    <a href="#ablauf">Ablauf</a>
-    <a href="#preise">Preise</a>
-    <a href="#ueber-uns">Über uns</a>
-    <a href="#faq">FAQ</a>
-    <a href="unternehmen.html">Für Firmen</a>
-    <a class="button button-primary nav-cta" href="#kontakt">Termin anfragen</a>
-   </nav>
-   <div class="header-actions">
-    <button class="icon-button text-toggle" type="button" id="text-toggle" aria-pressed="false" aria-label="Größere Schrift aktivieren" title="Schriftgröße">
-     <span class="text-toggle-glyph" aria-hidden="true">A<span>+</span></span>
-    </button>
-    <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Dunkles Design aktivieren" aria-pressed="false">
-     <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-     <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-    </button>
-    <a class="button button-primary header-cta" href="#kontakt">Termin anfragen</a>
-    <button class="icon-button menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span></button>
-   </div>
-  </div>
- </header>
+<section class="band berryband on-dark"><div class="wrap"><h2>Auch für Betriebe und Vereine.</h2><p class="lead">Arbeitsplätze, Büro-WLAN, Firmen-E-Mail und Datensicherung. Termine gibt es auch abends und samstags.</p><a class="btn" href="unternehmen.html">Mehr für Betriebe und Vereine</a></div></section>
 
- <main id="main">
-  <!-- Hero -->
-  <section class="hero" id="start" aria-labelledby="hero-title">
-   <div class="container hero-grid">
-    <div class="hero-copy">
-     <p class="chip"><span class="status-dot" aria-hidden="true"></span> Computerhilfe vor Ort · Weiz &amp; Umgebung</p>
-     <h1 id="hero-title">Technik, die wieder für Sie <em>arbeitet.</em></h1>
-     <p class="lead">Wir bringen Computer, WLAN und Drucker in Ordnung – bei Ihnen zu Hause, im Büro oder im Verein. Mit Geduld, klaren Preisen und Erklärungen, die man versteht.</p>
-     <div class="hero-actions">
-      <a class="button button-primary button-lg" href="#kontakt">Termin anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="button button-secondary button-lg" href="tel:+436507092527"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 0650 709 25 27</a>
-     </div>
-     <ul class="hero-points" aria-label="Unsere Versprechen">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Anfahrt in Weiz inklusive</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Preis vor Beginn besprochen</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Ihre Geräte bleiben bei Ihnen</li>
-     </ul>
-    </div>
+<section class="band faq" id="faq"><div class="wrap">
+<div><h2>Häufige Fragen</h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie einfach an.</p><a class="btn line" href="tel:+436507092527" data-phone="0"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone-text="0">0650 709 25 27</span></a></div>
+<div><details name="faq"><summary>Bei welchen Problemen helfen Sie?</summary><p>Bei alltäglichen Problemen mit PC, Laptop, WLAN, Drucker und Zubehör. Dazu kommen das Einrichten neuer Geräte, Datenübertragung und Kaufberatung. Braucht eine Reparatur einen Spezialbetrieb, sagen wir das offen.</p></details><details name="faq"><summary>Muss ich mein Gerät irgendwo hinbringen?</summary><p>Nein. Wir kommen zu Ihnen und arbeiten vor Ort. Ihre Geräte werden weder abgeholt noch mitgenommen.</p></details><details name="faq"><summary>Was kostet ein Termin genau?</summary><p>Die ersten 30 Minuten kosten <span data-first>45 €</span>, die Anfahrt innerhalb von Weiz ist dabei. Jede weitere angefangene halbe Stunde kostet <span data-extra>20 €</span>. Außerhalb von Weiz vereinbaren wir die Anfahrtskosten vorab.</p></details><details name="faq"><summary>Helfen Sie auch ohne technische Vorkenntnisse?</summary><p>Natürlich. Wir nehmen uns Zeit und erklären verständlich. Auch ganz grundlegende Fragen zu Computer, E-Mail und Internet sind bei uns richtig.</p></details><details name="faq"><summary>Was, wenn sich das Problem nicht vor Ort lösen lässt?</summary><p>Dann erklären wir, was möglich ist und welcher nächste Schritt sinnvoll wäre, zum Beispiel eine Werkstatt oder der Hersteller. Wie der Aufwand abgerechnet wird, besprechen wir vor Beginn.</p></details><details name="faq"><summary>Wie bezahle ich?</summary><p>Sie bezahlen nach der Arbeit. Welche Zahlungsarten möglich sind, sagen wir Ihnen bei der Terminvereinbarung.</p></details></div>
+</div></section>
 
-    <div class="hero-visual">
-     <div class="stage-card">
-      <div class="stage-tabs" role="group" aria-label="3D-Gerät auswählen">
-       <button type="button" data-scene="laptop" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span>Computer</span></button>
-       <button type="button" data-scene="router" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>WLAN</span></button>
-       <button type="button" data-scene="printer" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg><span>Drucker</span></button>
-       <span class="stage-tabs-indicator" aria-hidden="true"></span>
-      </div>
-      <div class="scene-stage scene-slot" data-render="hero" id="scene-stage" role="img" aria-label="Interaktive 3D-Ansicht: Laptop">
-       <div class="scene-fallback" aria-hidden="true">
-        <svg viewBox="0 0 312 196"><use href="#logo-mark"/></svg>
-       </div>
-      </div>
-      <div class="status-card" aria-hidden="true">
-       <span class="status-icon"><svg class="icon"><use href="#i-check"/></svg></span>
-       <span><strong id="status-title">Alles läuft.</strong><small id="status-sub">PC &amp; Laptop</small></span>
-      </div>
-      <div class="stage-footer">
-       <button class="button button-ghost button-sm" id="device-action" type="button"><span class="action-dot" aria-hidden="true"></span><span id="device-action-label">Laptop zuklappen</span></button>
-       <span class="device-feedback" id="device-feedback" role="status" aria-live="polite"></span>
-       <span class="scene-hint" id="scene-hint">Ziehen zum Drehen</span>
-       <button class="icon-button icon-button-sm motion-toggle" type="button" id="motion-toggle" aria-pressed="false" aria-label="Animationen pausieren">
-        <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
-       </button>
-      </div>
-     </div>
-    </div>
-   </div>
-  </section>
-
-  <!-- Overview -->
-  <section class="overview" aria-labelledby="overview-title">
-   <div class="container">
-    <h2 class="visually-hidden" id="overview-title">Auf einen Blick</h2>
-    <dl class="overview-grid">
-     <div class="overview-item">
-      <dt><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> Erste 30 Minuten</dt>
-      <dd data-promo><strong class="figure">35 €</strong> <span>statt 45 € – Aktion bis 30. November</span></dd>
-      <dd data-regular><strong class="figure">45 €</strong> <span>inklusive Anfahrt in Weiz</span></dd>
-     </div>
-     <div class="overview-item">
-      <dt><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Jede weitere ½ Stunde</dt>
-      <dd><strong class="figure">20 €</strong> <span>abgerechnet nach Aufwand</span></dd>
-     </div>
-     <div class="overview-item">
-      <dt><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg> Anfahrt in Weiz</dt>
-      <dd><strong class="figure">0 €</strong> <span>Umgebung nach Vereinbarung</span></dd>
-     </div>
-     <div class="overview-item">
-      <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Service</dt>
-      <dd><strong class="figure">Vor Ort</strong> <span>zu Hause, im Büro, im Verein</span></dd>
-     </div>
-    </dl>
-   </div>
-  </section>
-
-  <!-- Audiences -->
-  <section class="section audiences" aria-labelledby="audience-title">
-   <div class="container">
-    <header class="section-head section-head-center">
-     <p class="eyebrow">Für wen wir da sind</p>
-     <h2 id="audience-title">Für alle, deren Technik einfach funktionieren soll.</h2>
-     <p class="section-lead">Ob Wohnzimmer, Büro oder Vereinslokal – wir kommen vorbei und kümmern uns darum.</p>
-    </header>
-    <div class="audience-grid">
-     <a class="audience-card" href="#leistungen">
-      <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
-      <h3>Für Zuhause</h3>
-      <p>PC, Laptop, WLAN, Drucker und neue Geräte – geduldig erklärt, auch ganz ohne Vorkenntnisse.</p>
-      <ul><li>Einrichtung &amp; Fehlersuche</li><li>Datenübertragung</li><li>Schutz vor Betrug</li></ul>
-      <span class="text-link">Zu den Leistungen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-     </a>
-     <a class="audience-card audience-card-featured" href="unternehmen.html">
-      <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
-      <h3>Für Unternehmen &amp; Selbstständige</h3>
-      <p>Arbeitsplätze, Büro-WLAN, Firmen-E-Mail und Datensicherung – damit Ihr Betrieb nicht stillsteht.</p>
-      <ul><li>Termine auch abends &amp; samstags</li><li>Laufende Betreuung</li><li>Vertraulich</li></ul>
-      <span class="text-link">IT für Betriebe <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-     </a>
-     <a class="audience-card" href="unternehmen.html#vereine">
-      <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-      <h3>Für Vereine &amp; Organisationen</h3>
-      <p>Vereins-PC, E-Mail-Adressen für den Vorstand, Beamer und Drucker – unkompliziert und vor Ort.</p>
-      <ul><li>Technik für Veranstaltungen</li><li>Gemeinsame Daten</li><li>Einschulung</li></ul>
-      <span class="text-link">IT für Vereine <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-     </a>
-    </div>
-   </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section" id="leistungen" aria-labelledby="services-title">
-   <div class="container">
-    <header class="section-head">
-     <p class="eyebrow">Leistungen</p>
-     <h2 id="services-title">Hilfe für alles, was im Alltag nicht funktioniert.</h2>
-     <p class="section-lead">Sie müssen nicht wissen, woran es liegt. Beschreiben Sie einfach, was nicht klappt – wir finden die Ursache und erklären die Lösung.</p>
-    </header>
-
-    <div class="services-grid">
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="laptop" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-laptop"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg> PC &amp; Laptop</h3>
-       <p>Langsamer Rechner, Fehlermeldungen oder Programme, die nicht starten: Wir prüfen Ihr Gerät und erklären, welche Lösung sinnvoll ist.</p>
-       <ul class="tags"><li>Fehleranalyse</li><li>Optimierung</li><li>Software</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="PC oder Laptop">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="router" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-wifi"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg> WLAN &amp; Internet</h3>
-       <p>Schwaches Signal oder ständige Abbrüche? Wir prüfen Router und WLAN, verbinden Ihre Geräte und sorgen für stabilen Empfang.</p>
-       <ul class="tags"><li>Router</li><li>WLAN-Einrichtung</li><li>Verbindung</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="WLAN oder Internet">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="printer" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-printer"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg> Drucker &amp; Zubehör</h3>
-       <p>Drucker „offline“, Scanner verweigert den Dienst? Wir richten Drucker, Scanner und Monitore ein und bringen alles zusammen.</p>
-       <ul class="tags"><li>Installation</li><li>Scannen</li><li>Einrichtung</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="Drucker oder Zubehör">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="setup" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-spark"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Neue Geräte einrichten</h3>
-       <p>Vom Benutzerkonto bis zur E-Mail: Wir richten Computer, Tablet oder Smartphone mit Ihnen ein und zeigen die wichtigsten Funktionen.</p>
-       <ul class="tags"><li>E-Mail</li><li>Programme</li><li>Einstellungen</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="Einrichtung">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="transfer" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-transfer"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-transfer"/></svg> Daten übertragen</h3>
-       <p>Neues Gerät, alles Wichtige dabei: Wir übertragen Fotos, Dokumente und persönliche Dateien sicher auf Ihr neues Gerät.</p>
-       <ul class="tags"><li>Gerätewechsel</li><li>Fotos</li><li>Dokumente</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="Datenübertragung">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-     <article class="service-card">
-      <div class="service-art scene-slot" data-render="consult" aria-hidden="true"><svg class="art-fallback icon" aria-hidden="true"><use href="#i-compare"/></svg></div>
-      <div class="service-body">
-       <h3><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg> Persönliche Kaufberatung</h3>
-       <p>Wir klären, was Sie wirklich brauchen, und helfen bei der Auswahl von Computer, Laptop und Zubehör – ohne Verkaufsdruck.</p>
-       <ul class="tags"><li>Bedarf klären</li><li>Vergleichen</li><li>Auswählen</li></ul>
-       <a href="#kontakt" class="text-link" data-topic="Kaufberatung">Hilfe anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-     </article>
-    </div>
-
-    <aside class="callout">
-     <span class="callout-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-     <p><strong>Unsicher, ob wir helfen können?</strong> Fragen Sie einfach. Wenn ein Spezialbetrieb nötig ist, sagen wir das offen – und Ihre Geräte bleiben immer bei Ihnen.</p>
-     <a href="#kontakt" class="button button-secondary">Problem schildern</a>
-    </aside>
-   </div>
-  </section>
-
-  <!-- Problem helper -->
-  <section class="section section-compact" id="hilfe-finder" aria-labelledby="finder-title">
-   <div class="container">
-    <div class="finder">
-     <div class="finder-intro">
-      <p class="eyebrow">Schnelle Einschätzung</p>
-      <h2 id="finder-title">Was ist los?</h2>
-      <p class="section-lead">Wählen Sie, was am ehesten passt. Sie sehen sofort, wie wir helfen und womit Sie ungefähr rechnen können.</p>
-      <div class="segmented finder-mode" role="group" aria-label="Wo brauchen Sie Hilfe?">
-       <span class="segmented-indicator" aria-hidden="true"></span>
-       <button type="button" data-finder-mode="home" aria-pressed="true">Zuhause</button>
-       <button type="button" data-finder-mode="business" aria-pressed="false">Im Betrieb</button>
-      </div>
-      <div class="finder-options" role="group" aria-label="Problem auswählen" id="finder-options"></div>
-     </div>
-     <div class="finder-result" id="finder-result" aria-live="polite">
-      <div class="finder-empty">
-       <span class="finder-empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
-       <p><strong>Wählen Sie links ein Problem.</strong><br>Ihr Problem ist nicht dabei? Beschreiben Sie es uns einfach im Formular oder am Telefon.</p>
-      </div>
-     </div>
-    </div>
-   </div>
-  </section>
-
-  <!-- Process -->
-  <section class="section section-tint" id="ablauf" aria-labelledby="process-title">
-   <div class="container">
-    <header class="section-head section-head-center">
-     <p class="eyebrow">Ablauf</p>
-     <h2 id="process-title">In drei Schritten von „geht nicht“ zu „läuft wieder“.</h2>
-     <p class="section-lead">Ein direkter Weg zur persönlichen Hilfe – ganz ohne Technik-Fachwissen.</p>
-    </header>
-    <ol class="steps">
-     <li class="step">
-      <span class="step-number" aria-hidden="true">1</span>
-      <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
-      <h3>Sie erzählen</h3>
-      <p>Rufen Sie an oder beschreiben Sie Ihr Problem im Formular. Ein paar Sätze reichen.</p>
-     </li>
-     <li class="step">
-      <span class="step-number" aria-hidden="true">2</span>
-      <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
-      <h3>Wir vereinbaren</h3>
-      <p>Wir besprechen Ihr Anliegen, die voraussichtlichen Kosten und einen passenden Termin.</p>
-     </li>
-     <li class="step">
-      <span class="step-number" aria-hidden="true">3</span>
-      <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-      <h3>Wir lösen es vor Ort</h3>
-      <p>Wir kümmern uns bei Ihnen vor Ort um Ihre Technik und erklären dabei, was wir tun.</p>
-     </li>
-    </ol>
-   </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="section" id="preise" aria-labelledby="pricing-title">
-   <div class="container pricing-grid">
-    <div class="pricing-copy">
-     <p class="eyebrow">Preise</p>
-     <h2 id="pricing-title">Gute Hilfe. Klare Kosten.</h2>
-     <p class="section-lead">Sie wissen vor Beginn, wie wir abrechnen. Ohne Rätselraten und ohne versteckte Anfahrtskosten innerhalb von Weiz.</p>
-     <table class="price-table">
-      <caption class="visually-hidden">Preisübersicht</caption>
-      <tbody>
-       <tr><th scope="row">Erste 30 Minuten</th><td><span data-promo><s>45 €</s> <strong>35 €</strong></span><strong data-regular>45 €</strong></td></tr>
-       <tr><th scope="row">Jede weitere angefangene ½ Stunde</th><td><strong>20 €</strong></td></tr>
-       <tr><th scope="row">Anfahrt innerhalb von Weiz</th><td><strong>inklusive</strong></td></tr>
-       <tr><th scope="row">Anfahrt außerhalb von Weiz</th><td>nach Vereinbarung</td></tr>
-      </tbody>
-     </table>
-     <p class="fine-print">Alle Preise sind Endpreise. Kein Ausweis der Umsatzsteuer aufgrund der Kleinunternehmerregelung (§ 6 Abs. 1 Z 27 UStG). Sie bezahlen nach der Arbeit.</p>
-    </div>
-
-    <div class="price-card">
-     <div class="price-card-head">
-      <span class="price-card-title">Kostenrechner</span>
-      <span class="pill pill-brand" data-promo>Herbst-Aktion bis 30.11.</span>
-     </div>
-     <div class="price-display">
-      <span class="price-old" data-promo>45 €</span>
-      <strong class="price-value"><span id="price-total">35</span><span class="currency"> €</span></strong>
-      <p id="price-duration">für die ersten 30 Minuten</p>
-     </div>
-     <fieldset class="field-group">
-      <legend id="duration-label">Wie viel Zeit möchten Sie einplanen?</legend>
-      <div class="segmented" role="group" aria-labelledby="duration-label">
-       <span class="segmented-indicator" aria-hidden="true"></span>
-       <button type="button" data-duration="30" aria-pressed="true">30 Min.</button>
-       <button type="button" data-duration="60" aria-pressed="false">60 Min.</button>
-       <button type="button" data-duration="90" aria-pressed="false">90 Min.</button>
-       <button type="button" data-duration="120" aria-pressed="false">120 Min.</button>
-      </div>
-     </fieldset>
-     <label class="field" for="service-area">Wo brauchen Sie Hilfe?
-      <select id="service-area"><option value="weiz">Innerhalb von Weiz</option><option value="outside">Außerhalb von Weiz</option></select>
-     </label>
-     <dl class="estimate" aria-live="polite" aria-atomic="true">
-      <div><dt id="estimate-description">30 Minuten Arbeitszeit</dt><dd id="estimate-total">35 €</dd></div>
-      <div><dt id="travel-description">Anfahrt in Weiz</dt><dd id="travel-total">inklusive</dd></div>
-     </dl>
-     <p class="fine-print" id="estimate-note">Unverbindliches Rechenbeispiel. Abgerechnet wird nach tatsächlicher Arbeitszeit in angefangenen 30 Minuten.</p>
-     <a href="#kontakt" class="button button-primary button-block" id="estimate-cta">Termin anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-   </div>
-  </section>
-
-  <!-- About -->
-  <section class="section section-tint" id="ueber-uns" aria-labelledby="about-title">
-   <div class="container about-grid">
-    <figure class="map-card">
-     <div class="map-stage scene-slot" data-render="map" role="img" aria-label="Illustrative 3D-Miniatur einer Nachbarschaft mit dem Weg unseres Servicewagens">
-      <div class="map-fallback" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg> Weiz</div>
-     </div>
-     <figcaption><span class="status-dot" aria-hidden="true"></span> In Weiz zu Hause – bei Ihnen vor Ort. <span class="muted">Illustration, keine echte Karte.</span></figcaption>
-    </figure>
-
-    <div class="about-copy">
-     <p class="eyebrow">Über uns</p>
-     <h2 id="about-title">Aus der Nähe. Auf Augenhöhe.</h2>
-     <p class="lead-sm">Wir sind Thomas &amp; Julian – zwei technikbegeisterte Freunde aus Weiz. Wir finden: Technik sollte den Alltag leichter machen, nicht schwerer.</p>
-     <p>Deshalb helfen wir persönlich bei Computerproblemen aller Art – zu Hause, im Betrieb oder im Verein, mit Geduld und verständlichen Erklärungen. Ob Sie täglich am PC arbeiten, einen Betrieb führen oder gerade erst anfangen.</p>
-     <div class="founders">
-      <div class="avatars" aria-hidden="true"><span>T</span><span>J</span></div>
-      <div><strong>Thomas &amp; Julian</strong><span>Gründer von WeizTech</span></div>
-     </div>
-     <ul class="value-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span><strong>Verständlich</strong> Wir erklären ohne Fachchinesisch.</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Ehrlich</strong> Wenn wir nicht helfen können, sagen wir es.</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Lokal</strong> In Weiz ist die Anfahrt inklusive.</span></li>
-     </ul>
-    </div>
-   </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-   <div class="container faq-grid">
-    <div class="faq-intro">
-     <p class="eyebrow">Häufige Fragen</p>
-     <h2 id="faq-title">Noch eine Frage offen?</h2>
-     <p class="section-lead">Wir erklären’s gern – auch persönlich am Telefon.</p>
-     <a href="tel:+436507092527" class="contact-tile">
-      <span class="contact-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-      <span><small>Rufen Sie uns an</small><strong>0650 709 25 27</strong></span>
-      <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-     </a>
-     <a href="https://wa.me/436507092527" class="contact-tile" data-whatsapp target="_blank" rel="noopener">
-      <span class="contact-tile-icon contact-tile-icon-wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-      <span><small>Oder kurz schreiben</small><strong>WhatsApp</strong></span>
-      <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-     </a>
-    </div>
-    <div class="accordion">
-     <details><summary>Bei welchen Problemen könnt ihr helfen?</summary><p>Wir unterstützen bei alltäglichen Problemen mit PC, Laptop, WLAN, Drucker und Zubehör. Dazu kommen Geräteeinrichtung, Datenübertragung und Kaufberatung. Wenn eine Reparatur einen Spezialbetrieb erfordert, sprechen wir das offen an.</p></details>
-     <details><summary>Muss ich mein Gerät irgendwo hinbringen?</summary><p>Nein. Wir kommen zu Ihnen und arbeiten direkt vor Ort. Ihre Geräte werden weder abgeholt noch mitgenommen.</p></details>
-     <details><summary>Was kostet ein Termin genau?</summary><p data-promo>Während der Herbst-Aktion (bis 30. November) kosten die ersten 30 Minuten 35 € statt 45 €, inklusive Anfahrt innerhalb von Weiz. Jede weitere angefangene halbe Stunde kostet 20 €. Außerhalb von Weiz vereinbaren wir die Anfahrtskosten vorab. Alle Preise sind Endpreise – als Kleinunternehmer verrechnen wir keine Umsatzsteuer.</p><p data-regular>Die ersten 30 Minuten kosten 45 €, inklusive Anfahrt innerhalb von Weiz. Jede weitere angefangene halbe Stunde kostet 20 €. Außerhalb von Weiz vereinbaren wir die Anfahrtskosten vorab. Alle Preise sind Endpreise – als Kleinunternehmer verrechnen wir keine Umsatzsteuer.</p></details>
-     <details><summary>Helft ihr auch Unternehmen und Vereinen?</summary><p>Ja. Wir richten Arbeitsplätze, Büro-WLAN, Drucker, Firmen-E-Mail und Datensicherungen ein und betreuen Betriebe und Vereine auch laufend. Termine sind auf Wunsch auch abends oder samstags möglich. <a class="inline-link" href="unternehmen.html">Mehr zu IT für Betriebe</a></p></details>
-     <details><summary>Helft ihr auch ohne technische Vorkenntnisse?</summary><p>Natürlich. Wir nehmen uns Zeit und erklären verständlich. Auch grundlegende Fragen zu Computer, E-Mail, Internet und Drucker sind bei uns richtig.</p></details>
-     <details><summary>Was, wenn sich das Problem nicht vor Ort lösen lässt?</summary><p>Wir erklären, was möglich ist und welcher nächste Schritt sinnvoll wäre – zum Beispiel eine Werkstatt oder der Hersteller. Wie der Aufwand abgerechnet wird, besprechen wir vor Beginn.</p></details>
-     <details><summary>Wie vereinbare und bezahle ich einen Termin?</summary><p>Senden Sie uns eine Anfrage oder rufen Sie an. Ein Termin wird anschließend persönlich vereinbart. Sie bezahlen nach der Arbeit; die verfügbaren Zahlungsarten bestätigen wir bei der Terminvereinbarung.</p></details>
-    </div>
-   </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="section section-tint" id="kontakt" aria-labelledby="contact-title">
-   <div class="container contact-grid">
-    <div class="contact-copy">
-     <p class="eyebrow">Kontakt</p>
-     <h2 id="contact-title">Machen wir’s wieder einfach.</h2>
-     <p class="section-lead">Beschreiben Sie kurz Ihr Anliegen. Wir melden uns persönlich und klären mit Ihnen die nächsten Schritte.</p>
-     <div class="contact-tiles">
-      <a href="tel:+436507092527" id="phone-link-1" class="contact-tile">
-       <span class="contact-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-       <span><small>Einfach anrufen</small><strong id="phone-display-1">0650 709 25 27</strong></span>
-       <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-      <a href="tel:+4367761658695" id="phone-link-2" class="contact-tile">
-       <span class="contact-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-       <span><small>Auch hier erreichbar</small><strong id="phone-display-2">0677 616 58 695</strong></span>
-       <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-      <a href="https://wa.me/436507092527" id="whatsapp-link" class="contact-tile" data-whatsapp target="_blank" rel="noopener">
-       <span class="contact-tile-icon contact-tile-icon-wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-       <span><small>Schreiben Sie uns auf WhatsApp</small><strong>Nachricht senden</strong></span>
-       <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-      <a href="mailto:weiztech@proton.me" id="email-link" class="contact-tile">
-       <span class="contact-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-       <span><small>Lieber per E-Mail?</small><strong id="email-display">weiztech@proton.me</strong></span>
-       <svg class="icon contact-tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-     </div>
-    </div>
-
-    <form class="contact-form" id="contact-form" novalidate>
-     <div class="form-head">
-      <h3>Was können wir für Sie tun?</h3>
-      <p>Felder mit * sind Pflichtfelder.</p>
-     </div>
-     <fieldset class="field-group request-type">
-      <legend>Die Anfrage ist für</legend>
-      <div class="choice-group">
-       <label class="choice"><input type="radio" name="requestType" value="privat" checked><span><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Zuhause</span></label>
-       <label class="choice"><input type="radio" name="requestType" value="unternehmen"><span><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg> Unternehmen</span></label>
-       <label class="choice"><input type="radio" name="requestType" value="verein"><span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Verein</span></label>
-      </div>
-     </fieldset>
-     <label class="field" for="organisation" id="org-field" hidden><span><span id="org-label">Name des Betriebs</span> <span class="optional">(optional)</span></span><input id="organisation" name="organisation" autocomplete="organization" maxlength="160" placeholder="z. B. Muster GmbH"></label>
-     <div class="form-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-     <div class="form-row">
-      <label class="field" for="name">Ihr Name *<input id="name" name="name" autocomplete="name" maxlength="120" required placeholder="Vor- und Nachname"></label>
-      <label class="field" for="phone">Telefonnummer *<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" required placeholder="Für unseren Rückruf"></label>
-     </div>
-     <div class="form-row">
-      <label class="field" for="email"><span>E-Mail <span class="optional">(optional)</span></span><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@beispiel.at"></label>
-      <label class="field" for="location">Ort *<input id="location" name="location" autocomplete="address-level2" maxlength="120" required placeholder="z. B. Weiz"></label>
-     </div>
-     <div class="form-row">
-      <label class="field" for="topic">Wobei brauchen Sie Hilfe? *<select id="topic" name="topic" required><option value="">Bitte auswählen</option><option>PC oder Laptop</option><option>WLAN oder Internet</option><option>Drucker oder Zubehör</option><option>Einrichtung</option><option>Datenübertragung</option><option>Kaufberatung</option><option>Anderes</option></select></label>
-      <label class="field" for="callback"><span>Erreichbarkeit <span class="optional">(optional)</span></span><select id="callback" name="callback"><option value="">Jederzeit</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends</option></select></label>
-     </div>
-     <label class="field" for="message">Ihr Anliegen *<textarea id="message" name="message" rows="4" maxlength="3000" required placeholder="Was funktioniert nicht? Um welches Gerät geht es?"></textarea></label>
-     <label class="checkbox"><input type="checkbox" name="consent" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span></label>
-     <button class="button button-primary button-lg button-block" type="submit">Anfrage senden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-     <p class="form-hint" id="form-hint">Eine Anfrage ist noch keine Terminbestätigung. Den Termin vereinbaren wir persönlich mit Ihnen.</p>
-     <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-     <a class="text-link" id="email-fallback" hidden href="mailto:weiztech@proton.me">Anfrage stattdessen per E-Mail öffnen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-     <noscript><p>Das Formular benötigt JavaScript. Bitte rufen Sie uns an oder schreiben Sie an <a href="mailto:weiztech@proton.me">weiztech@proton.me</a>.</p></noscript>
-    </form>
-   </div>
-  </section>
- </main>
-
- <footer class="site-footer">
-  <div class="container footer-grid">
-   <div class="footer-brand">
-    <a class="brand" href="#top" aria-label="WeizTech – nach oben">
-     <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-     <span class="brand-word" aria-hidden="true">Weiz<span>Tech</span></span>
-    </a>
-    <p>Persönliche Computerhilfe in Weiz &amp; Umgebung. Ihre Technik. Unsere Hilfe.</p>
-   </div>
-   <nav aria-label="Seitenbereiche"><h3>Entdecken</h3><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#ueber-uns">Über uns</a><a href="unternehmen.html">Für Unternehmen &amp; Vereine</a></nav>
-   <div><h3>Kontakt</h3><a href="tel:+436507092527">0650 709 25 27</a><a href="tel:+4367761658695">0677 616 58 695</a><a href="mailto:weiztech@proton.me">weiztech@proton.me</a></div>
-   <nav aria-label="Rechtliches"><h3>Gut zu wissen</h3><a href="#faq">Häufige Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
-  </div>
-  <div class="container footer-bottom">
-   <span>© <span id="year">2026</span> WeizTech · Alle Preise sind Endpreise (Kleinunternehmer, keine USt.)</span>
-   <button type="button" class="footer-motion" id="global-motion" aria-pressed="false"><svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><span class="global-motion-text">Animationen pausieren</span></button>
-   <a href="#top">Nach oben ↑</a>
-  </div>
- </footer>
-
- <div class="mobile-cta">
-  <a class="button button-secondary" href="tel:+436507092527"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Anrufen</a>
-  <a class="button button-secondary" href="https://wa.me/436507092527" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
-  <a class="button button-primary" href="#kontakt">Anfragen</a>
- </div>
+<section class="band contact on-dark" id="kontakt"><div class="wrap">
+<div><h2>Erzählen Sie uns, was los ist.</h2><p class="lead">Wir melden uns persönlich bei Ihnen und machen einen Termin aus.</p>
+<ul class="ways"><li><a href="tel:+436507092527" data-phone="0"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone-text="0">0650 709 25 27</span></a></li><li><a href="tel:+4367761658695" data-phone="1"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone-text="1">0677 616 58 695</span></a></li><li><a href="https://wa.me/436507092527" data-whatsapp target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a></li><li><a href="mailto:weiztech@proton.me" data-email><svg class="i" aria-hidden="true"><use href="#mail"/></svg><span data-email-text>weiztech@proton.me</span></a></li></ul></div>
+<form id="contact-form" novalidate>
+<h3>Termin anfragen</h3>
+<fieldset class="who"><legend>Wo brauchen Sie Hilfe?</legend><div><label><input type="radio" name="requestType" value="privat" checked>Zuhause</label><label><input type="radio" name="requestType" value="unternehmen">Im Betrieb</label><label><input type="radio" name="requestType" value="verein">Im Verein</label></div></fieldset>
+<label class="f" id="org-field" hidden><span><span id="org-label">Name des Betriebs</span> <i>(freiwillig)</i></span><input id="organisation" name="organisation" autocomplete="organization" maxlength="160"></label>
+<div class="pot" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="two"><label class="f">Ihr Name<input id="name" name="name" autocomplete="name" maxlength="120" required></label><label class="f">Telefonnummer<input id="phone-field" name="phone" type="tel" autocomplete="tel" maxlength="50" required></label></div>
+<div class="two"><label class="f">Ort<input id="location" name="location" autocomplete="address-level2" maxlength="120" required></label><label class="f"><span>E-Mail <i>(freiwillig)</i></span><input id="email" name="email" type="email" autocomplete="email" maxlength="254"></label></div>
+<div class="two"><label class="f">Wobei brauchen Sie Hilfe?<select id="topic" name="topic" required><option value="">Bitte auswählen</option><option>PC oder Laptop</option><option>WLAN oder Internet</option><option>Drucker oder Zubehör</option><option>Einrichtung</option><option>Datenübertragung</option><option>Kaufberatung</option><option>Anderes</option></select></label><label class="f"><span>Erreichbar <i>(freiwillig)</i></span><select id="callback" name="callback"><option value="">Jederzeit</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends</option></select></label></div>
+<label class="f">Was funktioniert nicht?<textarea id="message" name="message" rows="4" maxlength="3000" required></textarea></label>
+<label class="agree"><input type="checkbox" name="consent" required><span>Meine Angaben dürfen zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+<button class="btn" type="submit">Anfrage senden</button>
+<p class="small" id="form-hint">Das ist noch keine Terminbestätigung. Den Termin vereinbaren wir persönlich mit Ihnen.</p>
+<p class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+<a class="more" id="email-fallback" hidden href="mailto:weiztech@proton.me">Anfrage stattdessen per E-Mail öffnen</a>
+<noscript><p>Das Formular braucht JavaScript. Bitte rufen Sie an oder schreiben Sie an weiztech@proton.me.</p></noscript>
+</form></div></section>
+</main>
+<footer class="foot on-dark"><div class="wrap">
+<a class="logo" href="#start" aria-label="WeizTech, zum Anfang"><svg viewBox="0 0 312 196" aria-hidden="true"><path d="M5 10h49l84 156-36 24z"/><path d="M87 10h49l82 156-35 24z"/><path d="M207 68 254 5h52l-64 122z"/></svg><span aria-hidden="true">WeizTech</span></a>
+<nav aria-label="Fußzeile"><a href="#preise">Preise</a><a href="unternehmen.html">Für Betriebe und Vereine</a><a href="#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="motion" aria-pressed="false">Animationen ausschalten</button></nav>
+<p class="small">© <span data-year>2026</span> WeizTech. Alle Preise sind Endpreise. Als Kleinunternehmer verrechnen wir keine Umsatzsteuer (§ 6 Abs. 1 Z 27 UStG).</p>
+</div></footer>
+<div class="dock"><a class="btn line" href="tel:+436507092527" data-phone="0"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Anrufen</a><a class="btn line" href="https://wa.me/436507092527" data-whatsapp target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a><a class="btn" href="#kontakt">Anfragen</a></div>
+<script src="config.js"></script><script src="js/site.js"></script><script type="module" src="js/story.js"></script>
 </body>
 </html>
