@@ -127,7 +127,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 .who input{position:absolute;opacity:0;inset:0}.who label:has(:checked){background:var(--green);box-shadow:none;color:#fff}.who label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
 .agree{display:flex;gap:12px;font-size:1rem;line-height:1.45}.agree input{width:26px;height:26px;flex:none;accent-color:var(--green);margin:0}
 .pot{position:absolute;left:-9999px}.status{font-weight:700;color:var(--bad)}.status:empty{display:none}.status.good{color:var(--ok)}
-form .btn{width:100%;min-height:62px;font-size:1.2rem}.on-dark form .btn{background:var(--berry);color:#fff}.on-dark form .btn:hover{background:var(--berry-dark)}
+.send{display:grid;gap:12px}form .send .btn{width:100%;min-height:62px;font-size:1.2rem}.on-dark form .btn{background:var(--berry);color:#fff}.on-dark form .btn:hover{background:var(--berry-dark)}.on-dark form .btn.line{background:none;color:var(--ink)}.on-dark form .btn.line:hover{background:rgba(11,59,46,.08)}
 
 /* Footer */
 .foot{background:var(--green);color:var(--on-dark-2);padding:0 0 56px}.foot .wrap{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:flex-start}.foot .wrap::before{content:"";flex-basis:100%;border-top:2px solid var(--green-2);margin-bottom:26px}.foot .logo{color:#fff}

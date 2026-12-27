@@ -80,7 +80,7 @@
 
   // Enquiry form. The payload is the same the backend has always received.
   const form = $('#contact-form'); if (!form) return;
-  const topic = $('#topic'), message = $('#message'), status = $('#form-status'), submit = $('button[type=submit]', form), fallback = $('#email-fallback');
+  const topic = $('#topic'), message = $('#message'), status = $('#form-status'), submit = $('button[value=server]', form);
   function prefill(t, label) {
     if ([...topic.options].some(o => o.text === t)) topic.value = t;
     if (label && (!message.value.trim() || message.dataset.filled === message.value)) { message.value = `${label}: `; message.dataset.filled = message.value; }
@@ -95,12 +95,23 @@
 
   let startedAt = Date.now(), sending = false;
   const say = (text, good = false) => { status.textContent = text; status.classList.toggle('good', good); };
-  const backend = (() => { try { return new URL(config.backendUrl).protocol === 'https:' ? config.backendUrl : ''; } catch { return ''; } })();
-  function offerEmail(p) {
-    fallback.href = `mailto:${email}?subject=${encodeURIComponent(`WeizTech Anfrage: ${p.topic}`)}&body=${encodeURIComponent(`Name: ${p.name}\nTelefon: ${p.phone}\nE-Mail: ${p.email}\nOrt: ${p.location}\nThema: ${p.topic}\n\n${p.message}`)}`;
-    fallback.hidden = false;
+  const mailKey = String(config.mailKey || '').trim();
+  const backend = mailKey ? 'https://api.web3forms.com/submit' : (() => { try { return new URL(config.backendUrl).protocol === 'https:' ? config.backendUrl : ''; } catch { return ''; } })();
+  $$('[data-server]', form).forEach(el => { el.hidden = !backend; }); $$('[data-direct]', form).forEach(el => { el.hidden = !!backend; });
+  if (!backend && !whatsapp) $('button[value=whatsapp]', form).hidden = true;
+  let ready = '';
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(ready); say('Die Nachricht ist kopiert. Sie können sie jetzt überall einfügen.', true); } catch { say(`Kopieren war nicht möglich. Bitte rufen Sie uns an: ${phones[0]?.display || ''}`); } });
+  /** Without a server: open WhatsApp or the email app with the finished message. */
+  function handOver(p, type, org, callback, by) {
+    const lines = [`Name: ${p.name}`, `Telefon: ${p.phone}`, p.email && `E-Mail: ${p.email}`, `Ort: ${p.location}`, type !== 'privat' && `${type === 'verein' ? 'Verein' : 'Betrieb'}: ${org || 'ja'}`, `Thema: ${p.topic}`, callback && `Am besten erreichbar: ${callback}`].filter(Boolean);
+    ready = `Anfrage über weiztech.store\n\n${lines.join('\n')}\n\n${p.message.slice(0, 1500)}`;
+    const a = document.createElement('a'), chat = by === 'whatsapp' && whatsapp;
+    a.href = chat ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(ready)}` : `mailto:${email}?subject=${encodeURIComponent(`Anfrage: ${p.topic}`)}&body=${encodeURIComponent(ready.replace(/\n/g, '\r\n'))}`;
+    if (chat) { a.target = '_blank'; a.rel = 'noopener'; }
+    document.body.append(a); a.click(); a.remove();
+    say(`Fast fertig: Bitte tippen Sie ${chat ? 'in WhatsApp' : 'in Ihrem E-Mail-Programm'} noch auf „Senden“. Erst dann kommt die Anfrage bei uns an. Hat sich nichts geöffnet?`, true);
+    $('#again').hidden = false; $('#again').scrollIntoView({ block: 'nearest' });
   }
-  if (!backend) submit.textContent = 'E-Mail-Anfrage vorbereiten';
   const fields = $$('input[required]:not([type=checkbox]),select[required],textarea[required]', form), good = el => el.checkValidity() && el.value.trim() !== '';
   const mark = el => el.setAttribute('aria-invalid', !good(el));
   fields.forEach(el => { el.addEventListener('blur', () => { if (el.value.trim() || el.dataset.seen) { el.dataset.seen = 1; mark(el); } }); el.addEventListener('input', () => { if (el.dataset.seen) mark(el); }); });
@@ -108,29 +119,32 @@
     event.preventDefault(); if (sending) return; say('');
     const bad = fields.filter(el => !good(el)); bad.forEach(el => { el.dataset.seen = 1; mark(el); });
     if (bad.length) { say('Bitte füllen Sie die markierten Felder aus.'); bad[0].focus(); return; }
+    fields.forEach(el => el.removeAttribute('aria-invalid'));
     const mail = $('#email'); if (!mail.checkValidity()) { mark(mail); mail.setAttribute('aria-invalid', true); say('Bitte prüfen Sie die E-Mail-Adresse oder lassen Sie das Feld leer.'); mail.focus(); return; }
     mail.removeAttribute('aria-invalid');
     const data = new FormData(form), value = k => String(data.get(k) || '').trim();
-    if (data.get('consent') !== 'on') { say('Bitte stimmen Sie der Verwendung Ihrer Angaben zu.'); form.elements.consent.focus(); return; }
+    const by = event.submitter?.value, direct = !backend || by === 'whatsapp' || by === 'email';
+    if (!direct && data.get('consent') !== 'on') { say('Bitte stimmen Sie der Verwendung Ihrer Angaben zu.'); form.elements.consent.focus(); return; }
     const p = { name: value('name'), phone: value('phone'), email: value('email'), location: value('location'), topic: value('topic'), message: value('message'), consent: true, website: value('website'), startedAt };
     if (p.website) return;
     const type = value('requestType'), org = value('organisation'), callback = value('callback');
+    if (direct) { handOver(p, type, org, callback, by || (whatsapp ? 'whatsapp' : 'email')); return; }
     // Extra details travel inside the message, so the backend needs no change.
     if (type !== 'privat') p.message = `Anfrage für: ${type === 'verein' ? 'Verein' : 'Unternehmen'}${org ? ` – ${org}` : ''}\n\n${p.message}`;
     if (callback) p.message += `\n\nAm besten erreichbar: ${callback}`;
     p.message = p.message.slice(0, 3000);
-    if (!backend) { offerEmail(p); say('Ihre Anfrage ist vorbereitet, aber noch nicht gesendet. Bitte öffnen Sie den E-Mail-Link unten.'); return; }
-    sending = submit.disabled = true; form.setAttribute('aria-busy', 'true'); submit.textContent = 'Wird gesendet …'; fallback.hidden = true;
+    const mail3 = { access_key: mailKey, subject: `Anfrage: ${p.topic} (${p.name}, ${p.location})`, from_name: 'WeizTech Website', Name: p.name, Telefon: p.phone, Ort: p.location, Thema: p.topic, Nachricht: p.message, ...(p.email && { email: p.email, replyto: p.email }) };
+    sending = submit.disabled = true; form.setAttribute('aria-busy', 'true'); submit.textContent = 'Wird gesendet …';
     const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 15000);
     try {
-      const response = await fetch(backend, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p), signal: abort.signal });
+      const response = await fetch(backend, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mailKey ? mail3 : p), signal: abort.signal });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success !== true) throw new Error('not confirmed');
       say(`Danke! Ihre Anfrage ist angekommen.${result.requestNumber ? ` Ihre Anfragenummer: #${result.requestNumber}.` : ''} Wir melden uns persönlich bei Ihnen.`, true);
       form.reset(); fields.forEach(el => { el.removeAttribute('aria-invalid'); delete el.dataset.seen; }); updateWho(); startedAt = Date.now();
     } catch (error) {
-      offerEmail(p);
-      say(error.name === 'AbortError' ? 'Die Bestätigung dauert zu lange. Vielleicht ist Ihre Anfrage schon angekommen. Bitte rufen Sie uns an, bevor Sie noch einmal senden.' : 'Ihre Anfrage konnte nicht gesendet werden. Ihre Angaben sind noch da. Bitte versuchen Sie es noch einmal oder rufen Sie uns an.');
+      $$('[data-direct]', form).forEach(el => { el.hidden = el.value === 'whatsapp' && !whatsapp; });
+      say(error.name === 'AbortError' ? 'Die Bestätigung dauert zu lange. Vielleicht ist Ihre Anfrage schon angekommen. Bitte rufen Sie uns an, bevor Sie noch einmal senden.' : 'Ihre Anfrage konnte nicht gesendet werden. Ihre Angaben sind noch da. Bitte senden Sie sie per WhatsApp oder E-Mail oder rufen Sie uns an.');
     } finally {
       clearTimeout(timer); sending = submit.disabled = false; submit.textContent = 'Anfrage senden'; form.setAttribute('aria-busy', 'false'); status.focus({ preventScroll: true }); status.scrollIntoView({ block: 'nearest' });
     }

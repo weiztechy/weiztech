@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="de_AT"><meta property="og:title" content="WeizTech – Computerhilfe, die zu Ihnen kommt"><meta property="og:description" content="Persönliche Computerhilfe in Weiz und Umgebung: PC, Laptop, WLAN und Drucker. Wir kommen zu Ihnen nach Hause, in den Betrieb oder in den Verein."><meta property="og:url" content="https://weiztech.store/"><meta property="og:image" content="https://weiztech.store/assets/bilder/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#cf124c">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="assets/favicon-symbol.png" type="image/png">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script>try{if(localStorage.getItem('weiztech-text')==='large')document.documentElement.dataset.text='large'}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"WeizTech","url":"https://weiztech.store","image":"https://weiztech.store/assets/bilder/vorschau.jpg","logo":"https://weiztech.store/assets/favicon-symbol.png","telephone":"+436507092527","email":"weiztech@proton.me","areaServed":{"@type":"City","name":"Weiz"},"priceRange":"€","description":"Persönliche Computerhilfe vor Ort in Weiz und Umgebung für Zuhause, Betriebe und Vereine."}</script>
 <script>document.documentElement.classList.add('film-on','in-film');document.documentElement.dataset.tone='berry';setTimeout(function(){if(!window.WEIZTECH_FILM)document.documentElement.classList.remove('film-on','in-film')},9000)</script>
@@ -88,11 +88,11 @@
 <div class="two"><label class="f">Ort<input id="location" name="location" autocomplete="address-level2" maxlength="120" required></label><label class="f"><span>E-Mail <i>(freiwillig)</i></span><input id="email" name="email" type="email" autocomplete="email" maxlength="254"></label></div>
 <div class="two"><label class="f">Wobei brauchen Sie Hilfe?<select id="topic" name="topic" required><option value="">Bitte auswählen</option><option>PC oder Laptop</option><option>WLAN oder Internet</option><option>Drucker oder Zubehör</option><option>Einrichtung</option><option>Datenübertragung</option><option>Kaufberatung</option><option>Anderes</option></select></label><label class="f"><span>Erreichbar <i>(freiwillig)</i></span><select id="callback" name="callback"><option value="">Jederzeit</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends</option></select></label></div>
 <label class="f">Was funktioniert nicht?<textarea id="message" name="message" rows="4" maxlength="3000" required></textarea></label>
-<label class="agree"><input type="checkbox" name="consent" required><span>Meine Angaben dürfen zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-<button class="btn" type="submit">Anfrage senden</button>
-<p class="small" id="form-hint">Das ist noch keine Terminbestätigung. Den Termin vereinbaren wir persönlich mit Ihnen.</p>
+<label class="agree" data-server hidden><input type="checkbox" name="consent" required><span>Meine Angaben dürfen zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+<div class="send"><button class="btn" type="submit" value="whatsapp" data-direct><svg class="i" aria-hidden="true"><use href="#chat"/></svg>Per WhatsApp senden</button><button class="btn line" type="submit" value="email" data-direct><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Per E-Mail senden</button><button class="btn" type="submit" value="server" data-server hidden>Anfrage senden</button></div>
+<p class="small" id="form-hint"><span data-direct>WhatsApp oder Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Tippen Sie dort nur noch auf „Senden“. </span>Das ist noch keine Terminbestätigung. Den Termin vereinbaren wir persönlich mit Ihnen.</p>
 <p class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-<a class="more" id="email-fallback" hidden href="mailto:weiztech@proton.me">Anfrage stattdessen per E-Mail öffnen</a>
+<div class="row" id="again" hidden><button class="btn line" type="button" id="copy">Nachricht kopieren</button><a class="btn line" href="tel:+436507092527" data-phone="0">Lieber anrufen</a></div>
 <noscript><p>Das Formular braucht JavaScript. Bitte rufen Sie an oder schreiben Sie an weiztech@proton.me.</p></noscript>
 </form></div></section>
 </main>
@@ -102,6 +102,6 @@
 <p class="small">© <span data-year>2026</span> WeizTech. Alle Preise sind Endpreise. Als Kleinunternehmer verrechnen wir keine Umsatzsteuer (§ 6 Abs. 1 Z 27 UStG).</p>
 </div></footer>
 <div class="dock"><a class="btn line" href="tel:+436507092527" data-phone="0"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Anrufen</a><a class="btn line" href="https://wa.me/436507092527" data-whatsapp target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a><a class="btn" href="#kontakt">Anfragen</a></div>
-<script src="config.js"></script><script src="js/site.js"></script><script type="module" src="js/story.js"></script>
+<script src="config.js?v=2"></script><script src="js/site.js?v=2"></script><script type="module" src="js/story.js"></script>
 </body>
 </html>

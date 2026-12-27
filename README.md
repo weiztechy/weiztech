@@ -1,10 +1,10 @@
 # WeizTech – neue Website
 
-Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine externen Dienste außer dem Anfrageformular.
+Reines HTML, CSS und JavaScript. Kein Build-Schritt, kein eigener Server. Das Anfrageformular öffnet WhatsApp oder das E-Mail-Programm mit der fertigen Nachricht.
 
 **Ansehen:** `node server.mjs`, dann http://localhost:5188 öffnen. (Ein Doppelklick auf index.html reicht nicht, die 3D-Dateien brauchen einen Server.)
 
-**Häufige Änderungen** stehen alle in `config.js`: Telefonnummern, E-Mail, WhatsApp, Preise, befristete Aktion (`promo`) und ein echtes Teamfoto (`teamPhoto`).
+**Häufige Änderungen** stehen alle in `config.js`: Telefonnummern, E-Mail, WhatsApp, Preise, befristete Aktion (`promo`), der Anfrage-Versand per E-Mail (`mailKey`, Schlüssel von web3forms.com; leer = WhatsApp oder E-Mail-Programm) und ein echtes Teamfoto (`teamPhoto`).
 
 | Was | Wo |
 | --- | --- |
