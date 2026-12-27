@@ -43,8 +43,9 @@ function tangle() {
   return even(out, 3);
 }
 function socketRun(out) { // hangs down from the wall socket and runs off to the right
-  const p = [[FAR, -1.75, .1], [2.8, -1.75, .1]], b = [[2.8, -1.75, .1], [.6, -1.75, .15], [.1, -.55, 2.1 + out], [0, 0, .62 + out]];
+  const p = [[FAR, -1.75, .1], [2.8, -1.75, .1]], b = [[2.8, -1.75, .1], [.7, -1.75, .15 + out * .9], [0, -.1, 2.3 + out * .8], [0, 0, .85 + out]];
   for (let i = 1; i <= 60; i++) { const t = i / 60, u = 1 - t, w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; p.push([0, 1, 2].map(c => b.reduce((s, q, k) => s + q[c] * w[k], 0))); }
+  p.push([0, 0, .6 + out]); // the last bit is straight, so the plug meets the socket squarely
   return even(p, 1);
 }
 function handset() {
@@ -55,7 +56,7 @@ function handset() {
 }
 const W = [0, -1.25]; // centre of the Wi-Fi arcs
 const SHAPES = {
-  tangle: tangle(), out: socketRun(1.15), plugged: socketRun(0),
+  tangle: tangle(), out: socketRun(1.3), plugged: socketRun(0),
   laptop: flat(line([[FAR, -1.25], [-2.25, -1.25, .2], [-2.25, -.78, .2], [-1.55, -.78, .12], [-1.55, 1.4], [1.55, 1.4], [1.55, -.78, .12], [2.2, -.78]])),
   wlan: flat([[FAR, -1.5, 0], [.1, -1.5, 0], ...arc(...W, .2, 270, 0, 30), ...arc(...W, .2, 360, 405, 12), ...line([[.14, -1.11], [.62, -.63]]), ...arc(...W, .86, 47, 133), ...arc(...W, 1.55, 135, 45), ...arc(...W, 2.3, 47, 133)]),
   drucker: flat(line([[FAR, -.95], [-1.95, -.95], [-1.95, .5], [-1.1, .5, .12], [-1.1, 1.5], [1.1, 1.5], [1.1, .5, .12], [1.95, .5], [1.95, -.3], [-1.3, -.3]])),

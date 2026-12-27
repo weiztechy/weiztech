@@ -55,10 +55,11 @@ export function createWorld(canvas, { onLost } = {}) {
   const profile = [[0, .62], [.13, .62], [.15, .42], [.2, .34], [.44, .24], [.5, .16], [.5, -.14], [.46, -.2], [0, -.2]].map(([r, y]) => new THREE.Vector2(r, y)).reverse();
   turn(new THREE.LatheGeometry(profile, 40), cableMaterial, 0); [-.2, .2].forEach(x => turn(new THREE.CylinderGeometry(.052, .052, .5, 16), steel, -.42, x)); scene.add(cast(plug));
   // Wall socket
-  const socket = new THREE.Group(), white = matte(0xffffff), hollow = matte(0xdfe7e2), dark = matte(0x24453a);
-  const plate = new THREE.ExtrudeGeometry(rounded([[-1, -1], [1, -1], [1, 1], [-1, 1]], .26), { depth: .1, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3 });
-  socket.add(new THREE.Mesh(plate, white)); const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .05, 12, 60), white); ring.position.z = .13; socket.add(ring);
-  const well = new THREE.Mesh(new THREE.CircleGeometry(.61, 48), hollow); well.position.z = .134; socket.add(well); [-.2, .2].forEach(x => { const h = new THREE.Mesh(new THREE.CircleGeometry(.075, 20), dark); h.position.set(x, 0, .138); socket.add(h); });
+  const socket = new THREE.Group(), white = matte(0xffffff), hollow = matte(0xc3d1c9), dark = matte(0x24453a);
+  const face = rounded([[-1, -1], [1, -1], [1, 1], [-1, 1]], .26); face.holes.push(new THREE.Path().absarc(0, 0, .6, 0, Math.PI * 2, true)); // a real opening: the plug slides .3 deep into it
+  const plate = new THREE.ExtrudeGeometry(face, { depth: .36, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3, curveSegments: 40 });
+  socket.add(new THREE.Mesh(plate, white));
+  const well = new THREE.Mesh(new THREE.CircleGeometry(.62, 48), hollow); well.position.z = .09; socket.add(well); const tube = new THREE.Mesh(new THREE.CylinderGeometry(.572, .572, .28, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xd5dfd9, roughness: .7, envMapIntensity: .75, side: THREE.BackSide })); tube.rotation.x = Math.PI / 2; tube.position.z = .23; socket.add(tube); [-.2, .2].forEach(x => { const h = new THREE.Mesh(new THREE.CircleGeometry(.075, 20), dark); h.position.set(x, 0, .094); socket.add(h); });
   socket.position.z = WALL; scene.add(cast(socket));
 
   // Colour areas behind the drawings
@@ -91,9 +92,9 @@ export function createWorld(canvas, { onLost } = {}) {
     const portrait = W <= 820 || W < H, n = clamp(Math.floor(T), 0, 9), u = T - n, spots = { ...SPOT, ...override?.spots };
     let view;
     if (T < 1) {
-      const pull = linear(T, .1, .66), push = span(T, .68, .82);
-      if (T < .68) cable.set(SHAPES.tangle, SHAPES.out, pull, { stagger: .45, lift: .35, sway: 1 - pull, time }); else cable.set(SHAPES.out, SHAPES.plugged, push, { stagger: 0, lift: 0 });
-      view = blend(fit(spots.tangle, portrait), fit(spots.plugged, portrait), span(T, .2, .72)); view.yaw += Math.sin(time * .35) * .07 * (1 - pull);
+      const pull = linear(T, .1, .6), push = span(T, .6, .78);
+      if (T < .6) cable.set(SHAPES.tangle, SHAPES.out, pull, { stagger: .45, lift: .35, sway: 1 - pull, time }); else cable.set(SHAPES.out, SHAPES.plugged, push, { stagger: 0, lift: 0 });
+      view = blend(fit(spots.tangle, portrait), fit(spots.plugged, portrait), span(T, .2, .64)); view.yaw += Math.sin(time * .35) * .07 * (1 - pull);
     } else {
       cable.set(SHAPES[ORDER[n - 1]], SHAPES[ORDER[n]], linear(u, .02, .56));
       view = blend(fit(n === 1 ? spots.plugged : spots.shape, portrait), fit(spots.shape, portrait), span(u, 0, .5));
@@ -108,7 +109,7 @@ export function createWorld(canvas, { onLost } = {}) {
     cableMaterial.color.lerpColors(C.chalk, C.berry, span(T, .8, .92)).lerp(C.pink, last); tones.area.color.lerpColors(C.blush, C.leaf, last); tones.mark.color.lerpColors(C.white, C.paper, last);
     shade.material.opacity = lerp(lerp(.2, .13, flood), .3, last);
 
-    const ends = 1 - span(T, 1, 1.22); plug.visible = socket.visible = ends > .001; plug.scale.setScalar(Math.max(.001, ends)); socket.scale.setScalar(Math.max(.001, ends * span(T, .3, .6)));
+    const ends = 1 - span(T, 1, 1.22); plug.visible = socket.visible = ends > .001; plug.scale.setScalar(Math.max(.001, ends)); socket.scale.setScalar(Math.max(.001, ends * span(T, .24, .48)));
     if (plug.visible) { plug.position.copy(cable.end).addScaledVector(cable.direction, .45); plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), cable.direction); }
 
     look.set(...view.at); const cp = Math.cos(view.pitch); camera.position.set(Math.sin(view.yaw) * cp, Math.sin(view.pitch), Math.cos(view.yaw) * cp).multiplyScalar(view.d).add(look); camera.aspect = W / H; camera.lookAt(look);
